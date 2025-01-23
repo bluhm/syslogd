@@ -1964,8 +1964,13 @@ fprintlog(struct filed *f, int flags, char *msg)
 			v++;
 			v->iov_base = " ";
 			v->iov_len = 1;
+		} else if (f->f_prevhost[0] != '\0') {
+			v->iov_base = f->f_prevhost;
+			v->iov_len = strlen(v->iov_base);
+			v++;
+			v->iov_base = " ";
+			v->iov_len = 1;
 		} else {
-			/* XXX RFC requires to include host name */
 			v->iov_base = "";
 			v->iov_len = 0;
 			v++;
