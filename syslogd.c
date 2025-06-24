@@ -1174,6 +1174,8 @@ acceptcb(int lfd, short event, void *arg, int usetls)
 		return;
 	}
 	p->p_fd = fd;
+	p->p_ctx = NULL;
+	p->p_peername = NULL;
 	if ((p->p_bufev = bufferevent_new(fd, tcp_readcb,
 	    usetls ? tls_handshakecb : NULL, tcp_closecb, p)) == NULL) {
 		log_warn("bufferevent \"%s\"", peername);
@@ -1183,7 +1185,6 @@ acceptcb(int lfd, short event, void *arg, int usetls)
 		close(fd);
 		return;
 	}
-	p->p_ctx = NULL;
 	if (usetls) {
 		if (tls_accept_socket(server_ctx, &p->p_ctx, fd) == -1) {
 			log_warnx("tls_accept_socket \"%s\": %s",
