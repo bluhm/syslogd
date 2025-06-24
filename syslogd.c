@@ -1381,6 +1381,10 @@ tcp_closecb(struct bufferevent *bufev, short event, void *arg)
 	if (p->p_hostname != hostname_unknown)
 		free(p->p_hostname);
 	bufferevent_free(p->p_bufev);
+	if (p->p_ctx) {
+		tls_close(p->p_ctx);
+		tls_free(p->p_ctx);
+	}
 	close(p->p_fd);
 	free(p);
 }
