@@ -156,7 +156,8 @@ priv_init(int lockfd, int nullfd, int argc, char *argv[])
 	snprintf(childnum, sizeof(childnum), "%d", child_pid);
 	if ((privargv = reallocarray(NULL, argc + 3, sizeof(char *))) == NULL)
 		err(1, "alloc priv argv failed");
-	privargv[0] = execpath;
+	if (asprintf(&privargv[0], "%s-parent", execpath) == -1)
+		err(1, "alloc priv execpath failed");
 	for (i = 1; i < argc; i++)
 		privargv[i] = argv[i];
 	privargv[i++] = "-P";
