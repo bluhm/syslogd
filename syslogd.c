@@ -121,7 +121,7 @@
 #include "evbuffer_tls.h"
 #include "parsemsg.h"
 
-char *ConfFile = _PATH_LOGCONF;
+const char *ConfFile = _PATH_LOGCONF;
 const char ctty[] = _PATH_CONSOLE;
 
 #define MAXUNAMES	20	/* maximum number of user names */
