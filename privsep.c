@@ -96,7 +96,7 @@ static int  may_read(int, void *, size_t);
 static struct passwd *pw;
 
 void
-priv_init(int lockfd, int nullfd, int argc, char *argv[])
+priv_init(int debug, int lockfd, int nullfd, int argc, char *argv[])
 {
 	int i, socks[2];
 	char childnum[11], **privargv;
@@ -135,7 +135,7 @@ priv_init(int lockfd, int nullfd, int argc, char *argv[])
 	if (chdir("/") != 0)
 		err(1, "chdir /");
 
-	if (!Debug) {
+	if (!debug) {
 		close(lockfd);
 		dup2(nullfd, STDIN_FILENO);
 		dup2(nullfd, STDOUT_FILENO);

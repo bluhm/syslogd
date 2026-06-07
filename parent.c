@@ -28,11 +28,6 @@
 #include "log.h"
 #include "syslogd.h"
 
-char	*ConfFile = _PATH_LOGCONF;
-int	Debug = 0;
-int	PrivChild = 0;
-int	NoDNS = 0;
-
 static int	 verbose;
 static char	*debug_ebuf;
 
@@ -49,6 +44,10 @@ usage(void)
 int
 main(int argc, char *argv[])
 {
+	char *ConfFile = _PATH_LOGCONF;
+	int Debug = 0;
+	int PrivChild = 0;
+	int NoDNS = 0;
 	const char *errstr;
 	int ch;
 

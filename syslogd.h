@@ -26,7 +26,7 @@
 extern int	ZuluTime;
 
 /* Privilege separation */
-void  priv_init(int, int, int, char **);
+void  priv_init(int, int, int, int, char **);
 __dead void priv_exec(char *, int, int, int, char **);
 int   priv_open_tty(const char *);
 int   priv_open_log(const char *);
@@ -52,7 +52,6 @@ int  receive_fd(int);
 #define ERRBUFSIZE	256
 void vlogmsg(int pri, const char *, const char *, va_list);
 __dead void die(int);
-extern int Debug;
 
 struct ringbuf {
 	char *buf;
