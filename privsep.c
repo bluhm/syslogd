@@ -99,7 +99,7 @@ void
 priv_init(int lockfd, int nullfd, int argc, char *argv[])
 {
 	int i, socks[2];
-	char *execpath, childnum[11], **privargv;
+	char childnum[11], **privargv;
 
 	/* Create sockets */
 	if (socketpair(AF_LOCAL, SOCK_STREAM, PF_UNSPEC, socks) == -1)
@@ -132,10 +132,6 @@ priv_init(int lockfd, int nullfd, int argc, char *argv[])
 	}
 	close(socks[1]);
 
-	if (strchr(argv[0], '/') == NULL)
-		execpath = argv[0];
-	else if ((execpath = realpath(argv[0], NULL)) == NULL)
-		err(1, "realpath %s", argv[0]);
 	if (chdir("/") != 0)
 		err(1, "chdir /");
 
@@ -156,14 +152,13 @@ priv_init(int lockfd, int nullfd, int argc, char *argv[])
 	snprintf(childnum, sizeof(childnum), "%d", child_pid);
 	if ((privargv = reallocarray(NULL, argc + 3, sizeof(char *))) == NULL)
 		err(1, "alloc priv argv failed");
-	if (asprintf(&privargv[0], "%s-parent", execpath) == -1)
-		err(1, "alloc priv execpath failed");
+	privargv[0] = "/usr/sbin/syslogd-parent";
 	for (i = 1; i < argc; i++)
 		privargv[i] = argv[i];
 	privargv[i++] = "-P";
 	privargv[i++] = childnum;
 	privargv[i++] = NULL;
-	execvp(privargv[0], privargv);
+	execv(privargv[0], privargv);
 	err(1, "exec priv '%s' failed", privargv[0]);
 }
 
@@ -443,7 +438,8 @@ priv_exec(char *conf, int numeric, int child, int argc, char *argv[])
 		sigaddset(&sigmask, SIGHUP);
 		if (sigprocmask(SIG_SETMASK, &sigmask, NULL) == -1)
 			err(1, "sigprocmask exec");
-		execvp(argv[0], argv);
+		argv[0] = "/usr/sbin/syslogd";
+		execv(argv[0], argv);
 		err(1, "exec restart '%s' failed", argv[0]);
 	}
 	unlink(_PATH_LOGPID);
