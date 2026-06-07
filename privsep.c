@@ -236,7 +236,7 @@ priv_exec(char *conf, int numeric, int child, int argc, char *argv[])
 	sigaction(SIGCHLD, &sa, NULL);
 
 	setproctitle("[priv]");
-	log_debug("[priv]: fork+exec done");
+	log_debug("fork+exec done");
 
 	sigemptyset(&sigmask);
 	if (sigprocmask(SIG_SETMASK, &sigmask, NULL) == -1)
@@ -254,7 +254,7 @@ priv_exec(char *conf, int numeric, int child, int argc, char *argv[])
 			break;
 		switch (cmd) {
 		case PRIV_OPEN_TTY:
-			log_debug("[priv]: msg PRIV_OPEN_TTY received");
+			log_debug("msg PRIV_OPEN_TTY received");
 			/* Expecting: length, path */
 			must_read(sock, &path_len, sizeof(size_t));
 			if (path_len == 0 || path_len > sizeof(path))
@@ -272,7 +272,7 @@ priv_exec(char *conf, int numeric, int child, int argc, char *argv[])
 
 		case PRIV_OPEN_LOG:
 		case PRIV_OPEN_PIPE:
-			log_debug("[priv]: msg PRIV_OPEN_%s received",
+			log_debug("msg PRIV_OPEN_%s received",
 			    cmd == PRIV_OPEN_PIPE ? "PIPE" : "LOG");
 			/* Expecting: length, path */
 			must_read(sock, &path_len, sizeof(size_t));
@@ -297,7 +297,7 @@ priv_exec(char *conf, int numeric, int child, int argc, char *argv[])
 			break;
 
 		case PRIV_OPEN_UTMP:
-			log_debug("[priv]: msg PRIV_OPEN_UTMP received");
+			log_debug("msg PRIV_OPEN_UTMP received");
 			fd = open(_PATH_UTMP, O_RDONLY|O_NONBLOCK);
 			send_fd(sock, fd);
 			if (fd == -1)
@@ -307,7 +307,7 @@ priv_exec(char *conf, int numeric, int child, int argc, char *argv[])
 			break;
 
 		case PRIV_OPEN_CONFIG:
-			log_debug("[priv]: msg PRIV_OPEN_CONFIG received");
+			log_debug("msg PRIV_OPEN_CONFIG received");
 			stat(conf, &cf_info);
 			fd = open(conf, O_RDONLY|O_NONBLOCK);
 			send_fd(sock, fd);
@@ -318,7 +318,7 @@ priv_exec(char *conf, int numeric, int child, int argc, char *argv[])
 			break;
 
 		case PRIV_CONFIG_MODIFIED:
-			log_debug("[priv]: msg PRIV_CONFIG_MODIFIED received");
+			log_debug("msg PRIV_CONFIG_MODIFIED received");
 			if (stat(conf, &cf_stat) == -1 ||
 			    timespeccmp(&cf_info.st_mtim,
 			    &cf_stat.st_mtim, <) ||
@@ -336,13 +336,13 @@ priv_exec(char *conf, int numeric, int child, int argc, char *argv[])
 			if (pledge("stdio rpath wpath cpath dns sendfd id proc exec",
 			    NULL) == -1)
 				err(1, "pledge done config");
-			log_debug("[priv]: msg PRIV_DONE_CONFIG_PARSE "
+			log_debug("msg PRIV_DONE_CONFIG_PARSE "
 			    "received");
 			increase_state(STATE_RUNNING);
 			break;
 
 		case PRIV_GETADDRINFO:
-			log_debug("[priv]: msg PRIV_GETADDRINFO received");
+			log_debug("msg PRIV_GETADDRINFO received");
 			/* Expecting: len, proto, len, host, len, serv */
 			must_read(sock, &protoname_len, sizeof(size_t));
 			if (protoname_len == 0 ||
@@ -408,7 +408,7 @@ priv_exec(char *conf, int numeric, int child, int argc, char *argv[])
 			break;
 
 		case PRIV_GETNAMEINFO:
-			log_debug("[priv]: msg PRIV_GETNAMEINFO received");
+			log_debug("msg PRIV_GETNAMEINFO received");
 			if (numeric)
 				errx(1, "rejected attempt to getnameinfo");
 			/* Expecting: length, sockaddr */

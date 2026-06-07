@@ -32,7 +32,6 @@ char	*ConfFile = _PATH_LOGCONF;
 int	Debug = 0;
 int	PrivChild = 0;
 int	NoDNS = 0;
-int	verbose = 0;
 
 static int	 verbose;
 static char	*debug_ebuf;
@@ -112,6 +111,11 @@ void
 log_init(int n_debug, int fac)
 {
 	verbose = n_debug;
+
+	if (debug_ebuf == NULL)
+		if ((debug_ebuf = malloc(ERRBUFSIZE)) == NULL)
+		    err(1, "allocate debug buffer");
+	debug_ebuf[0] = '\0';
 }
 
 void
@@ -123,10 +127,11 @@ log_debug(const char *emsg, ...)
 	if (verbose) {
 		saved_errno = errno;
 		va_start(ap, emsg);
-		vfprintf(stderr, emsg, ap);
-		fprintf(stderr, "\n");
+		vsnprintf(debug_ebuf, ERRBUFSIZE, emsg, ap);
+		fprintf(stderr, "[priv]: %s\n", debug_ebuf);
 		fflush(stderr);
 		va_end(ap);
 		errno = saved_errno;
 	}
+	debug_ebuf[0] = '\0';
 }
