@@ -349,7 +349,6 @@ struct filed *find_dup(struct filed *);
 void	printline(char *, char *);
 void	printsys(char *);
 void	current_time(char *);
-void	usage(void);
 void	wallmsg(struct filed *, struct iovec *);
 int	loghost_parse(char *, char **, char **, char **);
 int	getmsgbufsize(void);
@@ -361,6 +360,17 @@ void	double_sockbuf(int, int, int);
 void	set_sockbuf(int);
 void	set_keepalive(int);
 void	tailify_replytext(char *, int);
+
+static __dead void
+usage(void)
+{
+	(void)fprintf(stderr,
+	    "usage: syslogd [-46dFhnruVZ] [-a path] [-C CAfile]\n"
+	    "\t[-c cert_file] [-f config_file] [-K CAfile] [-k key_file]\n"
+	    "\t[-m mark_interval] [-p log_socket] [-S listen_address]\n"
+	    "\t[-s reporting_socket] [-T listen_address] [-U bind_address]\n");
+	exit(1);
+}
 
 int
 main(int argc, char *argv[])
@@ -1653,18 +1663,6 @@ tcpbuf_countmsg(struct bufferevent *bufev)
 			i++;
 	}
 	return (i);
-}
-
-void
-usage(void)
-{
-
-	(void)fprintf(stderr,
-	    "usage: syslogd [-46dFhnruVZ] [-a path] [-C CAfile]\n"
-	    "\t[-c cert_file] [-f config_file] [-K CAfile] [-k key_file]\n"
-	    "\t[-m mark_interval] [-p log_socket] [-S listen_address]\n"
-	    "\t[-s reporting_socket] [-T listen_address] [-U bind_address]\n");
-	exit(1);
 }
 
 /*
