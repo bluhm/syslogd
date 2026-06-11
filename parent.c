@@ -1,4 +1,4 @@
-/*	$OpenBSD$	*/
+/*	$OpenBSD: parent.c,v 1.1 2026/06/11 15:41:33 bluhm Exp $	*/
 
 /*
  * Copyright (c) 2026 Alexander Bluhm <bluhm@openbsd.org>
