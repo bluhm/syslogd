@@ -1,4 +1,4 @@
-/*	$OpenBSD: privsep.c,v 1.79 2026/06/11 18:28:45 bluhm Exp $	*/
+/*	$OpenBSD: privsep.c,v 1.80 2026/09/08 20:07:52 bluhm Exp $	*/
 
 /*
  * Copyright (c) 2003 Anil Madhavapeddy <anil@recoil.org>
