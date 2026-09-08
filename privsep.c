@@ -74,7 +74,6 @@ enum cmd_types {
 static int priv_fd = -1;
 static volatile pid_t child_pid = -1;
 static volatile sig_atomic_t cur_state = STATE_INIT;
-int	transform_path(char *, size_t, const char *, const char *);
 
 /* Queue for the allowed logfiles */
 struct logname {
@@ -96,7 +95,7 @@ static int  may_read(int, void *, size_t);
 
 static struct passwd *pw;
 
-int
+static int
 transform_path(char *path, size_t pathsize, const char *from, const char *to)
 {
 	const size_t pathlen = strlen(path);
@@ -172,11 +171,11 @@ priv_init(int debug, int lockfd, int nullfd, int argc, char *argv[])
 	if ((privargv = reallocarray(NULL, argc + 3, sizeof(char *))) == NULL)
 		err(1, "alloc priv argv failed");
 
-	if (getexecpath(execpath, sizeof execpath) != 0)
+	if (getexecpath(execpath, sizeof(execpath)) != 0)
 		err(1, "getexecpath");
-	if (transform_path(execpath, sizeof execpath,
+	if (transform_path(execpath, sizeof(execpath),
 	    "/sbin/syslogd", "/libexec/syslogd-parent") == -1)
-		err(1, "getexecpath");
+		errx(1, "bad execpath %s", execpath);
 	privargv[0] = execpath;
 	for (i = 1; i < argc; i++)
 		privargv[i] = argv[i];
@@ -219,11 +218,11 @@ priv_exec(const char *conf, int numeric, int child, int argc, char *argv[])
 		err(1, "unveil %s", _PATH_BSHELL);
 
 	/* For HUP / re-exec */
-	if (getexecpath(execpath, sizeof execpath) != 0)
+	if (getexecpath(execpath, sizeof(execpath)) != 0)
 		err(1, "getexecpath");
-	if (transform_path(execpath, sizeof execpath,
+	if (transform_path(execpath, sizeof(execpath),
 	    "/libexec/syslogd-parent", "/sbin/syslogd") == -1)
-		err(1,"getexecpath");           
+		errx(1, "bad execpath %s", execpath);
 	if (unveil(execpath, "x") == -1)
 		err(1, "unveil %s", execpath);
 
