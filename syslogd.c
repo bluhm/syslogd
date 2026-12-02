@@ -1,4 +1,4 @@
-/*	$OpenBSD: syslogd.c,v 1.288 2026/06/11 15:41:33 bluhm Exp $	*/
+/*	$OpenBSD: syslogd.c,v 1.289 2026/12/02 21:25:03 bluhm Exp $	*/
 
 /*
  * Copyright (c) 2014-2021 Alexander Bluhm <bluhm@genua.de>
